@@ -1,7 +1,13 @@
+import os
+
 from openai import OpenAI
 
+api_key = os.getenv("APIROUTER_API_KEY")
+if not api_key:
+    raise RuntimeError("Set APIROUTER_API_KEY before running this example.")
+
 client = OpenAI(
-    api_key="YOUR_API_KEY",
+    api_key=api_key,
     base_url="https://apirouter.chat/v1",
 )
 

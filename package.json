@@ -1,0 +1,14 @@
+{
+  "name": "apirouter-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI-compatible examples for APIRouter Chinese AI models.",
+  "scripts": {
+    "chat": "node examples/chat.js",
+    "check": "node --check examples/chat.js"
+  },
+  "dependencies": {
+    "openai": "^6.0.0"
+  }
+}

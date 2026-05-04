@@ -1,30 +1,54 @@
 # APIRouter Examples
 
-Low-cost OpenAI-compatible API for DeepSeek, Qwen, Kimi, GLM, and MiniMax — through one endpoint.
+OpenAI-compatible examples for calling Chinese AI models through APIRouter.
 
-**Base URL:** `https://apirouter.chat/v1`
-**Docs:** [apirouter.chat/en/docs](https://apirouter.chat/en/docs)
-**Pricing:** [apirouter.chat/en/pricing](https://apirouter.chat/en/pricing)
+APIRouter lets developers call DeepSeek, Qwen, Kimi, GLM, and MiniMax through one OpenAI-compatible endpoint, one API key, and one balance.
+
+- Base URL: `https://apirouter.chat/v1`
+- Docs: <https://apirouter.chat/en/docs>
+- Pricing: <https://apirouter.chat/en/pricing>
+- Machine-readable pricing: <https://apirouter.chat/pricing.md>
+
+## Direct Answer
+
+Use APIRouter when you want an OpenAI-compatible API for Chinese AI models without rewriting your existing OpenAI SDK integration. Keep the OpenAI client, change the `base_url`, set an APIRouter API key, and choose a public model name such as `deepseek-ai/DeepSeek-V4-Flash`.
 
 ## Quick Start
 
 ### Python
 
+Install the OpenAI SDK:
+
 ```bash
-pip install openai
+pip install -r requirements.txt
 ```
 
+Set your API key:
+
+```bash
+export APIROUTER_API_KEY="YOUR_API_KEY"
+```
+
+Run the basic chat example:
+
+```bash
+python examples/chat.py
+```
+
+Minimal Python call:
+
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://apirouter.chat/v1"
+    api_key=os.environ["APIROUTER_API_KEY"],
+    base_url="https://apirouter.chat/v1",
 )
 
 response = client.chat.completions.create(
     model="deepseek-ai/DeepSeek-V4-Flash",
-    messages=[{"role": "user", "content": "Hello"}],
+    messages=[{"role": "user", "content": "Hello from APIRouter"}],
 )
 
 print(response.choices[0].message.content)
@@ -32,9 +56,25 @@ print(response.choices[0].message.content)
 
 ### Node.js
 
+Install dependencies:
+
 ```bash
-npm install openai
+npm install
 ```
+
+Set your API key:
+
+```bash
+export APIROUTER_API_KEY="YOUR_API_KEY"
+```
+
+Run the Node.js example:
+
+```bash
+npm run chat
+```
+
+Minimal Node.js call:
 
 ```javascript
 import OpenAI from "openai";
@@ -46,7 +86,7 @@ const client = new OpenAI({
 
 const response = await client.chat.completions.create({
   model: "deepseek-ai/DeepSeek-V4-Flash",
-  messages: [{ role: "user", content: "Hello" }],
+  messages: [{ role: "user", content: "Hello from APIRouter" }],
 });
 
 console.log(response.choices[0].message.content);
@@ -56,84 +96,101 @@ console.log(response.choices[0].message.content);
 
 ```bash
 curl https://apirouter.chat/v1/chat/completions \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Authorization: Bearer $APIROUTER_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "deepseek-ai/DeepSeek-V4-Flash",
-    "messages": [{"role": "user", "content": "Hello"}]
+    "messages": [{"role": "user", "content": "Hello from APIRouter"}]
   }'
 ```
 
-## Streaming
+## Example Files
 
-```python
-stream = client.chat.completions.create(
-    model="deepseek-ai/DeepSeek-V4-Flash",
-    messages=[{"role": "user", "content": "Explain API routing in 3 bullets."}],
-    stream=True,
-)
+| File | What it shows |
+|---|---|
+| [`examples/chat.py`](examples/chat.py) | Basic Python chat completion |
+| [`examples/streaming.py`](examples/streaming.py) | Streaming response with Python |
+| [`examples/model_switch.py`](examples/model_switch.py) | Switching between DeepSeek, Qwen, and MiniMax |
+| [`examples/chat.js`](examples/chat.js) | Basic Node.js chat completion |
+| [`articles/devto-deepseek-api-quickstart.md`](articles/devto-deepseek-api-quickstart.md) | Dev.to-ready DeepSeek API quickstart article |
 
-for event in stream:
-    delta = event.choices[0].delta.content
-    if delta:
-        print(delta, end="")
-```
+## Model Catalog
 
-## Available Models
+These are public APIRouter planning prices in USD per 1M tokens. Use the live pricing page before production rollout.
 
 | Model | Vendor | Input / 1M | Output / 1M | Best for |
-|-------|--------|------------|-------------|----------|
-| `deepseek-ai/DeepSeek-V4-Flash` | DeepSeek | $0.056 | $0.112 | Low-cost reasoning |
-| `deepseek-ai/DeepSeek-R1` | DeepSeek | $0.200 | $0.872 | Deep reasoning |
-| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | Qwen | $0.028 | $0.112 | Coding |
+|---|---|---:|---:|---|
+| `deepseek-ai/DeepSeek-V4-Flash` | DeepSeek | $0.056 | $0.112 | Low-cost reasoning and coding |
+| `deepseek-ai/DeepSeek-R1` | DeepSeek | $0.200 | $0.872 | Deeper reasoning |
+| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | Qwen | $0.028 | $0.112 | Coding agents |
 | `Qwen/Qwen3-235B-A22B-Instruct-2507` | Qwen | $0.036 | $0.240 | Multilingual apps |
-| `Pro/moonshotai/Kimi-K2.6` | Kimi | $0.380 | $1.60 | Long-context |
+| `Pro/moonshotai/Kimi-K2.6` | Kimi | $0.380 | $1.60 | Long-context workflows |
 | `Pro/zai-org/GLM-5.1` | GLM | $0.560 | $1.76 | Structured output |
 | `MiniMaxAI/MiniMax-M2.5` | MiniMax | $0.120 | $0.480 | Office automation |
 
-See [live pricing](https://apirouter.chat/en/pricing) for current rates.
+Source of truth:
 
-## Environment Variables
+- Live pricing: <https://apirouter.chat/en/pricing>
+- Machine-readable pricing: <https://apirouter.chat/pricing.md>
+
+## When to Use Each Example
+
+| Need | Start with |
+|---|---|
+| First API call | `examples/chat.py` |
+| Existing OpenAI Python app | Change `base_url` and model name |
+| Streaming output | `examples/streaming.py` |
+| Comparing model families | `examples/model_switch.py` |
+| Node.js integration | `examples/chat.js` |
+
+## Troubleshooting
+
+### Authentication errors
+
+Make sure `APIROUTER_API_KEY` is set and that the value is an APIRouter API key.
 
 ```bash
-export OPENAI_API_KEY="YOUR_API_KEY"
-export OPENAI_BASE_URL="https://apirouter.chat/v1"
+echo "$APIROUTER_API_KEY"
 ```
 
-## Error Handling
+### Model not found
 
-```python
-import openai
+Copy the model name exactly from the pricing page. Model names are case-sensitive.
 
-try:
-    response = client.chat.completions.create(
-        model="deepseek-ai/DeepSeek-V4-Flash",
-        messages=[{"role": "user", "content": "Hello"}],
-    )
-except openai.AuthenticationError:
-    print("Invalid API key")
-except openai.RateLimitError:
-    print("Rate limited — retry with backoff")
-except openai.APIStatusError as e:
-    print(f"Error {e.status_code}: {e.message}")
-```
+### Unexpected cost
 
-## Examples
+Compare your prompt tokens, output tokens, retry behavior, and model name against the visible APIRouter pricing page. Prices are shown in USD per 1M input, output, and cache-read tokens where available.
 
-| File | Description |
-|------|-------------|
-| [`examples/chat.py`](examples/chat.py) | Basic chat completion |
-| [`examples/streaming.py`](examples/streaming.py) | Streaming response |
-| [`examples/model_switch.py`](examples/model_switch.py) | Switch between models |
-| [`examples/chat.js`](examples/chat.js) | Node.js chat completion |
+### Streaming does not print anything
+
+Check that your terminal flushes stdout and that your model request uses `stream=True`.
+
+## FAQ
+
+### Is APIRouter OpenAI-compatible?
+
+Yes. APIRouter is designed for OpenAI SDK-compatible chat completion calls. In most examples, you only change the API key, base URL, and model name.
+
+### Which DeepSeek model should I try first?
+
+Start with `deepseek-ai/DeepSeek-V4-Flash` for low-cost reasoning and coding tests. Use `deepseek-ai/DeepSeek-R1` when the task needs deeper reasoning and the higher output cost is justified.
+
+### Can I use Qwen, Kimi, GLM, and MiniMax from the same client?
+
+Yes. Use the same OpenAI-compatible client and change the `model` value.
+
+### Where should production teams verify prices?
+
+Use <https://apirouter.chat/en/pricing> and <https://apirouter.chat/pricing.md>. This repository includes examples, but the live pricing page is the public source of truth.
 
 ## Resources
 
-- [Docs](https://apirouter.chat/en/docs)
-- [Pricing](https://apirouter.chat/en/pricing)
-- [Blog](https://apirouter.chat/en/blog)
+- [APIRouter Docs](https://apirouter.chat/en/docs)
+- [APIRouter Pricing](https://apirouter.chat/en/pricing)
 - [DeepSeek API Guide](https://apirouter.chat/en/deepseek-api)
 - [Qwen API Guide](https://apirouter.chat/en/qwen-api)
+- [Chinese AI Models API](https://apirouter.chat/en/chinese-ai-models-api)
+- [OpenAI-compatible API Gateway for Chinese AI Models](https://apirouter.chat/en/blog/openai-compatible-api-gateway)
 
 ## License
 
