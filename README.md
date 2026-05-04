@@ -113,6 +113,8 @@ curl https://apirouter.chat/v1/chat/completions \
 | [`examples/model_switch.py`](examples/model_switch.py) | Switching between DeepSeek, Qwen, and MiniMax |
 | [`examples/chat.js`](examples/chat.js) | Basic Node.js chat completion |
 | [`articles/devto-deepseek-api-quickstart.md`](articles/devto-deepseek-api-quickstart.md) | Dev.to-ready DeepSeek API quickstart article |
+| [`articles/medium-chinese-ai-api-pricing-comparison.md`](articles/medium-chinese-ai-api-pricing-comparison.md) | Medium-ready Chinese AI API pricing comparison |
+| [`launch/product-hunt-kit.md`](launch/product-hunt-kit.md) | Product Hunt launch copy, FAQ, and screenshot plan |
 
 ## Model Catalog
 
