@@ -124,10 +124,9 @@ These are public APIRouter planning prices in USD per 1M tokens. Use the live pr
 |---|---|---:|---:|---|
 | `deepseek-ai/DeepSeek-V4-Flash` | DeepSeek | $0.056 | $0.112 | Low-cost reasoning and coding |
 | `deepseek-ai/DeepSeek-R1` | DeepSeek | $0.200 | $0.872 | Deeper reasoning |
-| `Qwen/Qwen3-Coder-30B-A3B-Instruct` | Qwen | $0.028 | $0.112 | Coding agents |
-| `Qwen/Qwen3-235B-A22B-Instruct-2507` | Qwen | $0.036 | $0.240 | Multilingual apps |
-| `Pro/moonshotai/Kimi-K2.6` | Kimi | $0.380 | $1.60 | Long-context workflows |
-| `Pro/zai-org/GLM-5.1` | GLM | $0.560 | $1.76 | Structured output |
+| `Qwen/Qwen3.6-35B-A3B` | Qwen | $0.023 | $0.183 | Latest-gen coding, multilingual |
+| `moonshotai/Kimi-K2.6` | Kimi | $0.380 | $1.60 | Long-context workflows |
+| `zai-org/GLM-5.1` | GLM | $0.560 | $1.76 | Structured output |
 | `MiniMaxAI/MiniMax-M2.5` | MiniMax | $0.120 | $0.480 | Office automation |
 
 Source of truth:
@@ -192,7 +191,10 @@ Use <https://apirouter.chat/en/pricing> and <https://apirouter.chat/pricing.md>.
 - [DeepSeek API Guide](https://apirouter.chat/en/deepseek-api)
 - [Qwen API Guide](https://apirouter.chat/en/qwen-api)
 - [Chinese AI Models API](https://apirouter.chat/en/chinese-ai-models-api)
-- [OpenAI-compatible API Gateway for Chinese AI Models](https://apirouter.chat/en/blog/openai-compatible-api-gateway)
+- [OpenAI-compatible API Gateway](https://apirouter.chat/en/blog/openai-compatible-api-gateway)
+- [Access without Chinese phone](https://apirouter.chat/en/blog/chinese-ai-api-without-chinese-phone)
+- [USD billing guide](https://apirouter.chat/en/blog/chinese-ai-api-international-billing)
+- [Blog](https://apirouter.chat/en/blog)
 
 ## License
 
